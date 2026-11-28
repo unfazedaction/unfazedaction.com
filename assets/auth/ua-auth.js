@@ -1,7 +1,7 @@
 // Shared UA website authentication. No Firestore access or entitlement decisions.
 import {firebaseConfig} from '/secondbrain/firebase-config.js';
-import {initializeApp,getApps} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
-import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,setPersistence,browserLocalPersistence,browserSessionPersistence} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import {initializeApp,getApps} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,setPersistence,browserLocalPersistence,browserSessionPersistence} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {createAccountClient} from './auth-client.js';
 
 const existing=getApps().find(app=>app.name==='[DEFAULT]');

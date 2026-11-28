@@ -1,5 +1,5 @@
-import {getApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
-import {getFirestore,doc,collection,getDocFromServer,getDocsFromServer} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+import {getApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import {getFirestore,doc,collection,getDocFromServer,getDocsFromServer} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 import {entitlementState,validMembership,validFamily,validMember} from './member-data-model.js';
 const read=async ref=>{const snap=await getDocFromServer(ref);return snap.exists()?snap.data():null;};
 const text=(value)=>typeof value==='string'&&value.trim()?value:'Not available';
