@@ -1,0 +1,110 @@
+name: UA Website Publication Verification
+
+on:
+  push:
+    branches:
+      - ua-web-010-003-cleanup
+
+permissions:
+  contents: read
+
+jobs:
+  verify-publication:
+    name: Build and verify website
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    if: github.ref == 'refs/heads/ua-web-010-003-cleanup'
+
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Build GitHub Pages website
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: .
+          destination: ./_site
+
+      - name: Verify publication exclusions
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for path in deployment tests _config.yml .github .git; do
+            if [ -e "_site/$path" ]; then
+              echo "FAIL: Unexpected published resource: $path"
+              exit 1
+            fi
+            echo "PASS: Excluded $path"
+          done
+
+      - name: Verify public website resources
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          required=(
+            index.html
+            about/index.html
+            apps/index.html
+            contact/index.html
+            hub/index.html
+            members/index.html
+            membership/index.html
+            privacy/index.html
+            secondbrain/index.html
+            signin/index.html
+            support/index.html
+            terms/index.html
+            thoughtforge/index.html
+            styles.css
+            app-ads.txt
+            CNAME
+          )
+
+          for path in "${required[@]}"; do
+            if [ ! -s "_site/$path" ]; then
+              echo "FAIL: Missing or empty resource: $path"
+              exit 1
+            fi
+            echo "PASS: Preserved $path"
+          done
+
+          test -d _site/assets
+
+          echo "PASS: Assets directory preserved"
+
+      - name: Verify Second Brain resources
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for path in \
+            secondbrain/firebase-config.js \
+            secondbrain/thoughtforge.js \
+            secondbrain/thoughtforge.css; do
+            if [ ! -s "_site/$path" ]; then
+              echo "FAIL: Missing Second Brain resource: $path"
+              exit 1
+            fi
+            echo "PASS: Preserved $path"
+          done
+
+      - name: Verify custom domain
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          domain="$(tr -d '\r\n' < _site/CNAME)"
+
+          test "$domain" = "unfazedaction.com"
+
+          echo "PASS: Custom domain preserved"
+
+      - name: Final verification result
+        run: |
+          echo "UA-WEB-010-003-C: BUILD VERIFICATION PASS"
+          echo "No deployment performed."
