@@ -1,0 +1,33 @@
+{
+    "hosting":  {
+                    "public":  "public",
+                    "ignore":  [
+                                   "**/firebase.json",
+                                   "**/.*",
+                                   "**/node_modules/**",
+                                   "**/tests/**",
+                                   "**/scripts/**",
+                                   "**/docs/**",
+                                   "**/CNAME",
+                                   "**/*.rules",
+                                   "**/*.md",
+                                   "**/*.pem",
+                                   "**/*.key",
+                                   "**/*.p12",
+                                   "**/*.pfx",
+                                   "**/*.jks",
+                                   "**/*.keystore",
+                                   "**/*.zip",
+                                   "**/*.log",
+                                   "**/*.bak",
+                                   "**/*.sql",
+                                   "**/*.sqlite",
+                                   "**/*.db",
+                                   "**/.env*",
+                                   "**/package.json",
+                                   "**/package-lock.json",
+                                   "**/serviceAccount*.json",
+                                   "**/.*/**"
+                               ]
+                }
+}
