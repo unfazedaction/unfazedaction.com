@@ -1,0 +1,7 @@
+# Unfazed Action - GitHub Pages publication protection
+# UA-WEB-010-003-C
+# Keep development resources out of published website output.
+
+exclude:
+  - deployment/
+  - tests/
