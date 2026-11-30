@@ -1,47 +1,20 @@
-# Unfazed Action - Firebase Hosting Deployment Template
+# UA Firebase Hosting deployment reference
 
-## Purpose
+The canonical production reference is firebase-hosting.template.json: 26 exclusions and six accepted security headers, including enforced CSP and HSTS max-age=86400 (no includeSubDomains or preload). The two security candidate files and hosting-security-review.md are historical evidence, NOT current deployment inputs. This directory is not public website content. GitHub Pages excludes deployment/ via _config.yml; do not put secrets here or anywhere in this public repository.
 
-Preserve the verified Firebase Hosting deployment exclusions
-for future authorized UA website deployments.
+## Authorized deployment procedure
 
-## Verification
+1. Obtain explicit owner approval for the target environment and release commit. Inspect protected main and record exact commit/tree. Use a separate prepared workspace, not the repository root. Production: $HOME/UA-Web-Production, project/site unfazed-action. Staging: $HOME/UA-Web-Staging, project/site unfazed-action-staging.
+2. Export approved tracked public files byte-for-byte; exclude .github/, deployment/, tests/, CNAME and _config.yml. Never export secrets, credentials, rules, logs or database backups. Verify exact inventory and Git blob hashes (hash-object --no-filters). Baseline production 50 files; staging has its own environment-specific config and 404 page. Review legitimate inventory changes explicitly.
+3. Copy canonical template into workspace firebase.json, set hosting.site to target, verify .firebaserc and public/secondbrain/firebase-config.js project and authDomain. Preserve all 26 ignore patterns, all six production headers and the Hosting-only scope. For staging replace production auth iframe origin with staging origin, use staging client configuration, omit custom HSTS (default Firebase domain has platform-managed HSTS). Never copy production client configuration over staging. Do not deploy directly from the template or candidate files.
+4. Verify exact inline legacy redirect SHA-256 against CSP. Reassess CSP when scripts, SDKs, external endpoints or integrations change. Test changed behavior in staging first; never enable unsafe-inline for scripts as a shortcut. Preserve data and avoid production test writes.
+5. Back up workspace firebase.json and .firebaserc outside public; record prior live Hosting release/version from Firebase console and channel inventory. Confirm both custom-domain HTTPS endpoints for production. Deploy only from target workspace using explicit target: firebase.cmd deploy --only hosting --project unfazed-action --config firebase.json (for staging substitute unfazed-action-staging). Check exit code and release success. No Auth, Firestore rules, App Check, billing or DNS deployment.
+6. Verify live headers, correct production/staging auth origin, critical routes, sign-in/out, Member Area, Second Brain read-only in production, legacy redirect and no new console errors. Check restricted resources when publication inputs change. Retain existing acceptance evidence rather than rerun unrelated checks.
 
-Milestone: UA-WEB-010-003-C
-Verification date: November 29, 2026
-Exclusion patterns: 26
-Synthetic deployment tests: 27/27 PASS
-Restricted test files accessible: 0
-Expected allowed files deployed: 1
+## Rollback
 
-## Deployment restrictions
+Stop further deployments if critical functionality fails. Obtain explicit owner authorization. Prefer Firebase Hosting console rollback to the identified previous known-good release on the correct site; verify site/project and version before acting. Alternatively restore the backed-up configuration and exact prior public file inventory, then perform an authorized Hosting-only redeploy. Validate headers, HTTPS and affected features. A prior release without HSTS does not immediately clear cached HSTS; maintain valid HTTPS. Do not roll back Firestore or Auth; a Hosting rollback does not restore database data. DNS rollback is a separate authorized action, using the saved zone export (original root A records 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 and www CNAME unfazedaction.github.io). Retain GitHub Pages configuration as a contingency; its current functionality and certificate must be verified before any DNS rollback. Never change unrelated DNS records.
 
-This file is a reference template, not an active deployment
-configuration.
+## Accepted evidence
 
-The public directory refers to the prepared Firebase
-deployment workspace, not the current GitHub repository root.
-
-Do not deploy directly from this template.
-
-Environment-specific Firebase configuration must be
-prepared and verified separately.
-
-Production deployment requires explicit owner authorization.
-
-Never store credentials, private keys, database backups,
-or other sensitive resources inside the public directory.
-
-Firebase Hosting exclusions do not protect GitHub Pages.
-
-Before merging deployment resources into the production
-branch, verify that GitHub Pages will not publish them.
-
-## Data preservation
-
-Existing Firebase Authentication accounts, Firestore records,
-Second Brain data, collection paths, and security rules
-must remain unchanged unless separately authorized.
-
-Retain the existing GitHub Pages configuration and CNAME
-until production migration is explicitly authorized.
+2026-11-30: production source 56f4565f4e69cf96c4072056c7f2eaff31b17798; security candidate a02aa2b2f1400c05f1a43268b89456c77c7152c7. 50/50 source files, 26/26 exclusions, six live headers, seven browser checks passed. Production configuration backup: local UA-Web-Backups/UA-WEB-010-008-D-20261130-144412. This is a configuration backup, not a database backup. No backend or DNS changes in security deployment. See final acceptance record for scope and deferred work.
